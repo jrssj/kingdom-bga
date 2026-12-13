@@ -73,7 +73,7 @@ const optionalUrl = z
   .string()
   .trim()
   .max(1000)
-  .refine((v) => v === '' || /^https:\/\//.test(v), 'Debe empezar por https://')
+  .refine((v) => v === '' || /^https?:\/\//.test(v), 'Debe ser un enlace web (https://…)')
 
 export const settingsSchema = z.object({
   store_name: z.string().trim().min(2).max(60),
