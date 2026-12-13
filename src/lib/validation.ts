@@ -121,3 +121,12 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return out
 }
+
+/** Lleva el foco al primer campo marcado como inválido (después de pintar los errores). */
+export function focusFirstInvalid(root: ParentNode = document) {
+  requestAnimationFrame(() => {
+    const el = root.querySelector<HTMLElement>('[aria-invalid="true"]')
+    el?.focus()
+    el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  })
+}

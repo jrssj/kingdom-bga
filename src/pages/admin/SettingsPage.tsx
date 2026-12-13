@@ -5,7 +5,7 @@ import { PageLoader } from '../../components/ui/Spinner'
 import { useSettings } from '../../context/SettingsContext'
 import { useToast } from '../../context/ToastContext'
 import { userMessage } from '../../lib/errors'
-import { fieldErrors, settingsSchema } from '../../lib/validation'
+import { fieldErrors, settingsSchema, focusFirstInvalid } from '../../lib/validation'
 import { updateSettings } from '../../services/admin'
 import type { DeliveryMethod, StoreSettings } from '../../types/domain'
 import { DeliveryMethodsEditor } from './settings/DeliveryMethodsEditor'
@@ -71,6 +71,7 @@ function SettingsEditor({ settings, onSaved }: { settings: StoreSettings; onSave
     })
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error))
+      focusFirstInvalid()
       toast.error('Revisa los campos marcados.')
       return
     }

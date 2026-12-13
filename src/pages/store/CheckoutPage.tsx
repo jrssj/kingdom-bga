@@ -11,7 +11,7 @@ import { saveLastOrder } from '../../features/checkout/lastOrder'
 import { logError, userMessage } from '../../lib/errors'
 import { formatCOP, formatPhone } from '../../lib/format'
 import { useSeo } from '../../lib/seo'
-import { checkoutSchema, fieldErrors, type CheckoutForm } from '../../lib/validation'
+import { checkoutSchema, fieldErrors, type CheckoutForm, focusFirstInvalid } from '../../lib/validation'
 import { buildOrderMessage, buildWhatsAppUrl, isValidWhatsAppNumber } from '../../lib/whatsapp'
 import { createOrder } from '../../services/store'
 
@@ -94,6 +94,7 @@ export default function CheckoutPage() {
     if (!parsed.success) {
       setStep('form')
       setErrors(fieldErrors(parsed.error))
+      focusFirstInvalid()
       return
     }
     if (!whatsappReady || !settings?.whatsapp_number) {

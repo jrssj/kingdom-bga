@@ -15,22 +15,20 @@ export function CookieConsent() {
         <section
           role="region"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-3 bottom-3 z-50 animate-rise rounded-lg border border-line bg-surface p-5 shadow-2xl sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md"
+          className="fixed inset-x-3 bottom-3 z-50 animate-rise rounded-lg border border-line bg-surface p-4 shadow-2xl sm:p-5 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md"
         >
           <h2 className="font-bold">Tu privacidad, tus reglas</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink/80">
-            Usamos almacenamiento necesario para que el carrito y la tienda funcionen. Con tu permiso, también usaríamos
-            cookies analíticas y de marketing para entender visitas y mostrar publicidad relevante. Puedes cambiar tu decisión
-            cuando quieras. <Link to="/legal/cookies" className="font-semibold underline underline-offset-2">Política de cookies</Link>
+          <p className="mt-1.5 text-sm leading-snug text-ink/80 sm:leading-relaxed">
+            Usamos almacenamiento necesario para el carrito. Con tu permiso, también cookies analíticas y de marketing. Puedes cambiarlo cuando quieras. <Link to="/legal/cookies" className="font-semibold underline underline-offset-2">Política de cookies</Link>
           </p>
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <Button variant="primary" onClick={acceptAll}>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button variant="primary" size="sm" className="h-10" onClick={acceptAll}>
               Aceptar todas
             </Button>
-            <Button variant="outline" onClick={rejectOptional}>
-              Rechazar opcionales
+            <Button variant="outline" size="sm" className="h-10" onClick={rejectOptional}>
+              Rechazar
             </Button>
-            <Button variant="ghost" className="sm:col-span-2" onClick={openPreferences}>
+            <Button variant="ghost" size="sm" className="col-span-2 underline underline-offset-2" onClick={openPreferences}>
               Configurar preferencias
             </Button>
           </div>

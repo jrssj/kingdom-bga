@@ -22,7 +22,7 @@ const LAST_UPDATED = '13 de diciembre de 2026'
 function Pending({ value, label }: { value?: string | null; label: string }) {
   if (value && value.trim()) return <strong>{value}</strong>
   return (
-    <mark className="rounded bg-warning-soft px-1.5 py-0.5 font-semibold text-warning" title="Dato pendiente de completar por el propietario">
+    <mark className="rounded bg-warning-soft px-1 py-0.5 font-semibold text-warning [box-decoration-break:clone]" title="Dato pendiente de completar por el propietario">
       [PENDIENTE: {label}]
     </mark>
   )

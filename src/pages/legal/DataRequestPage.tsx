@@ -7,7 +7,7 @@ import { Icon } from '../../components/ui/Icon'
 import { useSettings } from '../../context/SettingsContext'
 import { userMessage } from '../../lib/errors'
 import { useSeo } from '../../lib/seo'
-import { dataRequestSchema, fieldErrors } from '../../lib/validation'
+import { dataRequestSchema, fieldErrors, focusFirstInvalid } from '../../lib/validation'
 import { submitDataRequest } from '../../services/store'
 
 const TYPES = [
@@ -38,6 +38,7 @@ export default function DataRequestPage() {
     const parsed = dataRequestSchema.safeParse(form)
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error))
+      focusFirstInvalid()
       return
     }
     setErrors({})
@@ -56,7 +57,7 @@ export default function DataRequestPage() {
     <Container className="max-w-2xl pt-12">
       <h1 className="display-tight border-b border-ink pb-4 text-5xl sm:text-6xl">Tus datos, tus derechos</h1>
       {sent ? (
-        <div className="mt-8 rounded-lg bg-success-soft p-6" role="status">
+        <div ref={(el) => { if (el) { el.focus(); el.scrollIntoView({ block: "center" }) } }} tabIndex={-1} className="mt-8 rounded-lg bg-success-soft p-6 outline-none" role="status">
           <p className="flex items-center gap-2 font-semibold text-success">
             <Icon name="check" /> Recibimos tu solicitud
           </p>
