@@ -1,0 +1,1 @@
+-- Datos de demostración opcionales: ver supabase/demo/demo_catalog.sql
