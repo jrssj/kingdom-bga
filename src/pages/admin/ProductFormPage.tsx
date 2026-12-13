@@ -231,6 +231,7 @@ function ProductForm({
         seo_description: parsed.data.seo_description || null,
       }
       const saved = product ? await updateProduct(product.id, values) : await createProduct(values)
+      if (!saved) throw new Error('No se recibió el producto guardado.')
       const productId = saved.id
 
       // Variantes: crear nuevas, ajustar stock con trazabilidad, desactivar las quitadas.

@@ -82,7 +82,7 @@ export async function updateProduct(id: string, values: Update<'products'>) {
 export async function deleteProduct(id: string) {
   const images = must(await db().from('product_images').select('storage_path').eq('product_id', id))
   must(await db().from('products').delete().eq('id', id).select('id').single())
-  const paths = images.map((i) => i.storage_path).filter((p): p is string => Boolean(p))
+  const paths = (images ?? []).map((i) => i.storage_path).filter((p): p is string => Boolean(p))
   if (paths.length) await db().storage.from(PRODUCT_IMAGES_BUCKET).remove(paths)
 }
 
