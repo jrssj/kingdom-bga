@@ -54,12 +54,12 @@ export function ProductCard({ product, priority = false }: { product: CatalogPro
           </div>
         </div>
 
-        <div className="mt-3 flex items-start justify-between gap-3">
+        <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <div className="min-w-0">
-            <h3 className="truncate text-[0.95rem] font-semibold leading-tight">{product.name}</h3>
+            <h3 className="line-clamp-2 text-[0.95rem] font-semibold leading-tight sm:line-clamp-1">{product.name}</h3>
             {product.category_name && <p className="mt-0.5 truncate text-xs text-graphite">{product.category_name}</p>}
           </div>
-          <div className="shrink-0 text-right">
+          <div className="flex shrink-0 items-baseline gap-2 sm:block sm:text-right">
             <p className={`text-[0.95rem] font-bold tabular-nums ${off ? 'text-royal' : ''}`}>{formatCOP(product.price)}</p>
             {off && product.compare_at_price && (
               <p className="text-xs text-graphite line-through tabular-nums">

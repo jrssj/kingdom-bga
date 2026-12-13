@@ -49,7 +49,7 @@ export default function DashboardPage() {
       {error ? (
         <ErrorBox message={userMessage(error, 'No pudimos cargar el resumen.')} onRetry={reload} />
       ) : loading && !data ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 8 }, (_, i) => (
             <Skeleton key={i} className="h-28 rounded-xl" />
           ))}
@@ -64,7 +64,7 @@ export default function DashboardPage() {
 function DashboardContent({ data }: { data: DashboardStats }) {
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile label="Ventas confirmadas del mes" value={formatCOP(data.sales_month)} hint={`Total histórico: ${formatCOP(data.sales_total)}`} tone="royal" />
         <StatTile label="Pedidos pendientes" value={data.orders_pending} hint="Pendientes o contactados" tone={data.orders_pending ? 'warning' : 'default'} />
         <StatTile label="Pedidos confirmados" value={data.orders_confirmed} hint={`${data.orders_total} pedidos en total`} />
@@ -75,7 +75,7 @@ function DashboardContent({ data }: { data: DashboardStats }) {
         <StatTile label="Pedidos cancelados" value={data.orders_cancelled} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card title="Ventas confirmadas · últimos 30 días" className="xl:col-span-2">
           <SalesChart series={data.sales_by_day} />
         </Card>
@@ -84,7 +84,7 @@ function DashboardContent({ data }: { data: DashboardStats }) {
         </Card>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card title="Inventario bajo" actions={<Link to="/admin/inventario?filtro=bajo" className="text-sm font-semibold text-royal">Ver inventario</Link>}>
           {data.low_stock.length === 0 ? (
             <p className="text-sm text-graphite">Todo el inventario está por encima del mínimo.</p>

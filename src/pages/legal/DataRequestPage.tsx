@@ -90,7 +90,7 @@ export default function DataRequestPage() {
               ))}
             </SelectField>
             <TextField label="Nombre completo" required autoComplete="name" maxLength={120} value={form.full_name} onChange={(e) => set('full_name', e.target.value)} error={errors.full_name} />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <TextField label="Correo electrónico" type="email" required autoComplete="email" maxLength={160} value={form.email} onChange={(e) => set('email', e.target.value)} error={errors.email} hint="Aquí te enviaremos la respuesta." />
               <TextField label="Celular usado en tus pedidos" type="tel" autoComplete="tel" maxLength={20} value={form.phone} onChange={(e) => set('phone', e.target.value)} error={errors.phone} />
             </div>

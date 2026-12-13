@@ -43,7 +43,7 @@ export function StoreSection({ form, set, errors }: SectionProps) {
   const wa = form.whatsapp_number.replace(/\D/g, '')
   return (
     <Card title="Tienda y contacto">
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <TextField label="Nombre de la tienda" required maxLength={60} value={form.store_name} onChange={(e) => set('store_name', e.target.value)} error={errors.store_name} />
         <TextField label="Frase de la marca" maxLength={160} value={form.tagline} onChange={(e) => set('tagline', e.target.value)} error={errors.tagline} />
         <TextField
@@ -73,7 +73,7 @@ export function HomeSection({ form, set, errors }: SectionProps) {
     <Card title="Portada y mensajes comerciales">
       <div className="space-y-4">
         <TextField label="Barra de anuncio (arriba de toda la tienda)" maxLength={160} value={form.announcement_text} onChange={(e) => set('announcement_text', e.target.value)} error={errors.announcement_text} hint="Ej.: Envíos a toda Colombia. Vacío = no se muestra." />
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <TextField label="Título principal" maxLength={80} value={form.hero_title} onChange={(e) => set('hero_title', e.target.value)} error={errors.hero_title} />
           <TextField label="Texto principal" maxLength={200} value={form.hero_subtitle} onChange={(e) => set('hero_subtitle', e.target.value)} error={errors.hero_subtitle} />
         </div>
@@ -106,7 +106,7 @@ export function OperationSection({ form, set, errors }: SectionProps) {
           <option value="reserve_on_order">Al crear el pedido (reserva)</option>
           <option value="deduct_on_confirm">Al confirmar el pedido</option>
         </SelectField>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <TextField label="Alerta de stock bajo (unidades)" inputMode="numeric" value={form.low_stock_threshold} onChange={(e) => set('low_stock_threshold', e.target.value.replace(/\D/g, '').slice(0, 4))} error={errors.low_stock_threshold} />
           <TextField label="Máximo de unidades por pedido" inputMode="numeric" value={form.max_items_per_order} onChange={(e) => set('max_items_per_order', e.target.value.replace(/\D/g, '').slice(0, 3))} error={errors.max_items_per_order} />
         </div>
@@ -133,7 +133,7 @@ export function LegalSection({ form, set, errors }: SectionProps) {
   return (
     <Card title="Datos legales (obligatorios antes de publicar)">
       <p className="mb-4 text-sm text-graphite">Aparecen en las políticas de privacidad, tratamiento de datos y términos. Verifícalos con tu contador o abogado.</p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <TextField label="Razón social o nombre del titular" maxLength={160} value={form.legal_name} onChange={(e) => set('legal_name', e.target.value)} error={errors.legal_name} />
         <TextField label="NIT o cédula" maxLength={40} value={form.legal_id} onChange={(e) => set('legal_id', e.target.value)} error={errors.legal_id} />
         <TextField label="Dirección legal" maxLength={200} value={form.legal_address} onChange={(e) => set('legal_address', e.target.value)} error={errors.legal_address} />

@@ -214,7 +214,7 @@ export default function CheckoutPage() {
                 error={errors.phone}
                 hint="Te contactaremos por WhatsApp a este número."
               />
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <TextField
                   label="Ciudad"
                   name="city"
@@ -345,7 +345,8 @@ export default function CheckoutPage() {
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button
                   size="lg"
-                  className="flex-1 bg-[#1f8f4e] hover:bg-[#18733e]"
+                  variant="whatsapp"
+                  className="flex-1"
                   onClick={finalize}
                   loading={submitting}
                   disabled={!whatsappReady || blocked}

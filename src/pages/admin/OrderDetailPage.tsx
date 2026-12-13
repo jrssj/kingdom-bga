@@ -32,12 +32,12 @@ function OrderView({ order, reload }: { order: OrderDetail; reload: () => void }
         title={`Pedido ${order.order_number}`}
         description={<><Link to="/admin/pedidos" className="hover:underline">← Pedidos</Link> · Creado el {formatDateTime(order.created_at)}</>}
         actions={
-          <a href={buildWhatsAppUrl(order.customer_phone, waMessage)} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'md', 'bg-[#1f8f4e] hover:bg-[#18733e]')}>
+          <a href={buildWhatsAppUrl(order.customer_phone, waMessage)} target="_blank" rel="noopener noreferrer" className={buttonClass('whatsapp', 'md', '')}>
             <WhatsAppGlyph size={18} /> Escribir al cliente
           </a>
         }
       />
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <Card title={`Productos (${units} ${units === 1 ? 'unidad' : 'unidades'})`}>
             <ul className="divide-y divide-line">

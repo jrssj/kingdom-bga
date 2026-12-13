@@ -66,7 +66,7 @@ export default function AttributesPage() {
   return (
     <>
       <PageHeader title="Tallas y colores" description="Créalos una vez y úsalos en todos los productos." />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card title="Tallas">
           {sizes.error ? (
             <ErrorBox message={userMessage(sizes.error)} onRetry={sizes.reload} />

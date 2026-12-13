@@ -305,7 +305,7 @@ function ProductForm({
       />
       {serverError && <div className="mb-5"><ErrorBox message={serverError} /></div>}
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <Card title="Información">
             <div className="space-y-4">
@@ -333,7 +333,7 @@ function ProductForm({
                 }}
               />
               <TextArea label="Descripción" rows={6} maxLength={5000} value={v.description} error={errors.description} onChange={(e) => set('description', e.target.value)} hint="Materiales, ajuste, cuidados. Se muestra en la ficha del producto." />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <SelectField label="Categoría" value={v.category_id} onChange={(e) => { set('category_id', e.target.value); set('subcategory_id', '') }}>
                   <option value="">Sin categoría</option>
                   {parents.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -409,7 +409,7 @@ function ProductForm({
           </Card>
 
           <Card title="Tallas, colores e inventario">
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <fieldset>
                 <legend className="mb-2 text-sm font-medium">Tallas</legend>
                 <div className="flex flex-wrap gap-2">

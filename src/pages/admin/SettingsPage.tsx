@@ -137,7 +137,7 @@ function SettingsEditor({ settings, onSaved }: { settings: StoreSettings; onSave
       <div className="space-y-6">
         <StoreSection {...props} />
         <HomeSection {...props} />
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <OperationSection {...props} />
           <Card title="Entrega">
             <DeliveryMethodsEditor value={methods} onChange={setMethods} />

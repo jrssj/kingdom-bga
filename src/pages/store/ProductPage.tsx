@@ -150,7 +150,7 @@ function ProductView({ product }: { product: ProductDetail }) {
           </ol>
         </nav>
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <ProductGallery images={images} name={product.name} />
           </div>
@@ -256,8 +256,8 @@ function ProductView({ product }: { product: ProductDetail }) {
                     disabled={!variant || maxQty <= 0}
                   />
                 )}
-                <Button size="lg" className="flex-1" onClick={addToCart} disabled={soldOut} icon={<Icon name="bag" size={18} />}>
-                  {soldOut ? 'Agotado' : variant ? 'Agregar al carrito' : 'Selecciona una talla'}
+                <Button size="lg" className="min-w-0 flex-1 px-4" onClick={addToCart} disabled={soldOut} icon={<Icon name="bag" size={18} />}>
+                  {soldOut ? 'Agotado' : variant ? 'Agregar al carrito' : 'Elige tu talla'}
                 </Button>
               </div>
               {inCart > 0 && (
@@ -314,7 +314,7 @@ function ProductView({ product }: { product: ProductDetail }) {
 function ProductSkeleton() {
   return (
     <Container className="pt-10" >
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-14" aria-busy="true" aria-label="Cargando producto">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14" aria-busy="true" aria-label="Cargando producto">
         <Skeleton className="aspect-[4/5] w-full rounded-none lg:col-span-7" />
         <div className="space-y-4 lg:col-span-5">
           <Skeleton className="h-14 w-3/4" />

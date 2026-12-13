@@ -100,7 +100,7 @@ export function HomePage() {
         <section aria-labelledby="colecciones" className="mt-24">
           <Container>
             <SectionHeading id="colecciones" title="Colecciones" link={{ to: '/tienda', label: 'Ver todo' }} />
-            <div className="grid gap-3 sm:grid-cols-3 sm:gap-5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
               {collectionTiles.map((c) => (
                 <Link
                   key={c.id}

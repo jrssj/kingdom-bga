@@ -48,7 +48,7 @@ export default function OrderPlacedPage() {
       </p>
 
       {whatsappUrl && (
-        <a href={whatsappUrl} className={buttonClass('primary', 'lg', 'mt-8 bg-[#1f8f4e] hover:bg-[#18733e]')} rel="noopener noreferrer">
+        <a href={whatsappUrl} className={buttonClass('whatsapp', 'lg', 'mt-8 ')} rel="noopener noreferrer">
           <WhatsAppGlyph size={20} /> {last ? 'Abrir WhatsApp con mi pedido' : 'Escribir a la tienda por WhatsApp'}
         </a>
       )}

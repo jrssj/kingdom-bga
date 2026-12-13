@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
 import { Spinner } from './Spinner'
 
-type Variant = 'primary' | 'royal' | 'outline' | 'ghost' | 'danger' | 'light'
+type Variant = 'primary' | 'royal' | 'outline' | 'ghost' | 'danger' | 'light' | 'whatsapp'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
@@ -15,6 +15,8 @@ const variants: Record<Variant, string> = {
   ghost: 'text-ink hover:bg-ink/5',
   danger: 'bg-danger text-white hover:bg-danger/90',
   light: 'bg-white text-ink hover:bg-paper',
+  /** Verde WhatsApp oscurecido para contraste AA con texto blanco (5,9:1). */
+  whatsapp: 'bg-[#18733e] text-white hover:bg-[#125c31]',
 }
 const sizes: Record<Size, string> = {
   sm: 'h-9 px-3.5 text-sm rounded-md',
