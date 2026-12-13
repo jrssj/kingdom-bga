@@ -39,9 +39,9 @@ export default function OrdersPage() {
   return (
     <>
       <PageHeader title="Pedidos" description="Pedidos recibidos desde la tienda. Actualiza su estado a medida que avanzas por WhatsApp." />
-      <div className="mb-4 grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mb-4 grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface p-4 lg:grid-cols-5">
         <form
-          className="lg:col-span-2"
+          className="col-span-2"
           onSubmit={(e) => {
             e.preventDefault()
             update('cliente', search.trim())
@@ -52,7 +52,7 @@ export default function OrdersPage() {
             <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} onBlur={() => update('cliente', search.trim())} className="mt-1 h-10 w-full rounded-md border border-line px-3 text-sm text-ink" />
           </label>
         </form>
-        <label className="block text-xs font-medium text-graphite">
+        <label className="col-span-2 block text-xs font-medium text-graphite lg:col-span-1">
           Estado
           <select value={status} onChange={(e) => update('estado', e.target.value)} className="mt-1 h-10 w-full rounded-md border border-line bg-white px-2 text-sm text-ink">
             <option value="">Todos</option>
@@ -82,6 +82,25 @@ export default function OrdersPage() {
         <EmptyState title={hasFilters ? 'No hay pedidos con estos filtros' : 'Aún no hay pedidos'} text={hasFilters ? undefined : 'Los pedidos de la tienda aparecerán aquí.'} />
       ) : (
         <>
+          <ul className="space-y-3 sm:hidden">
+            {data.orders.map((o) => (
+              <li key={o.id}>
+                <Link to={`/admin/pedidos/${o.id}`} className="block rounded-xl border border-line bg-surface p-4 active:bg-paper">
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="font-semibold whitespace-nowrap text-royal">{o.order_number}</span>
+                    <OrderStatusBadge status={o.status} />
+                  </span>
+                  <span className="mt-2 block font-medium">{o.customer_name}</span>
+                  <span className="block text-xs text-graphite">{formatPhone(o.customer_phone)} · {o.city}</span>
+                  <span className="mt-2 flex justify-between text-sm">
+                    <span className="text-graphite">{formatDateTime(o.created_at)}</span>
+                    <span className="font-semibold tabular-nums">{formatCOP(o.total)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden sm:block">
           <Table label="Pedidos">
             <thead>
               <tr>
@@ -97,7 +116,7 @@ export default function OrdersPage() {
               {data.orders.map((o) => (
                 <tr key={o.id} className="hover:bg-paper/40">
                   <td className={td}>
-                    <Link to={`/admin/pedidos/${o.id}`} className="font-semibold text-royal hover:underline">{o.order_number}</Link>
+                    <Link to={`/admin/pedidos/${o.id}`} className="font-semibold whitespace-nowrap text-royal hover:underline">{o.order_number}</Link>
                   </td>
                   <td className={`${td} whitespace-nowrap text-graphite`}>{formatDateTime(o.created_at)}</td>
                   <td className={td}>
@@ -111,12 +130,15 @@ export default function OrdersPage() {
               ))}
             </tbody>
           </Table>
+          </div>
           <div className="mt-4 flex items-center justify-between text-sm">
-            <span className="text-graphite">{data.total} pedidos · página {page} de {pages}</span>
+            <span className="text-graphite">{data.total} {data.total === 1 ? 'pedido' : 'pedidos'}{pages > 1 && ` · página ${page} de ${pages}`}</span>
+            {pages > 1 && (
             <span className="flex gap-2">
               <Button size="sm" variant="outline" disabled={page <= 1} onClick={() => update('pagina', String(page - 1))}>Anterior</Button>
               <Button size="sm" variant="outline" disabled={page >= pages} onClick={() => update('pagina', String(page + 1))}>Siguiente</Button>
             </span>
+            )}
           </div>
         </>
       )}

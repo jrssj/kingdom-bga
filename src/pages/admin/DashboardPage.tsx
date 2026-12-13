@@ -90,7 +90,7 @@ function DashboardContent({ data }: { data: DashboardStats }) {
             <p className="text-sm text-graphite">Todo el inventario está por encima del mínimo.</p>
           ) : (
             <ul className="divide-y divide-line text-sm">
-              {data.low_stock.map((v) => (
+              {data.low_stock.slice(0, 8).map((v) => (
                 <li key={v.variant_id} className="flex items-center justify-between gap-3 py-2.5">
                   <span className="min-w-0">
                     <Link to={`/admin/productos/${v.product_id}`} className="block truncate font-medium hover:underline">
