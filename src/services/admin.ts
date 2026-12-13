@@ -126,6 +126,11 @@ export async function deleteProductImage(image: Pick<Row<'product_images'>, 'id'
   if (image.storage_path) await db().storage.from(PRODUCT_IMAGES_BUCKET).remove([image.storage_path])
 }
 
+/** Imágenes de categorías: bucket de productos (el personal puede gestionarlas). */
+export async function uploadCategoryImage(file: File) {
+  return uploadTo(PRODUCT_IMAGES_BUCKET, 'categories', file)
+}
+
 export async function uploadStoreAsset(file: File, kind: string) {
   return uploadTo(STORE_ASSETS_BUCKET, kind, file)
 }
