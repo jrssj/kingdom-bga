@@ -97,13 +97,13 @@ export default function ProductsPage() {
           action={<Button onClick={() => navigate('/admin/productos/nuevo')}>Crear producto</Button>}
         />
       ) : (
-        <Table label="Lista de productos">
+        <Table label="Lista de productos" responsive>
           <thead>
             <tr>
               <th className={th}>Producto</th>
-              <th className={th}>Precio</th>
-              <th className={th}>Stock</th>
-              <th className={th}>Estado</th>
+              <th className={`${th} hidden sm:table-cell`}>Precio</th>
+              <th className={`${th} hidden sm:table-cell`}>Stock</th>
+              <th className={`${th} hidden sm:table-cell`}>Estado</th>
               <th className={`${th} text-right`}>Acciones</th>
             </tr>
           </thead>
@@ -121,33 +121,38 @@ export default function ProductsPage() {
                         )}
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate font-semibold hover:underline">{p.name}</span>
+                        <span className="block font-semibold hover:underline sm:truncate">{p.name}</span>
                         <span className="text-xs text-graphite">
                           {p.category?.name ?? 'Sin categoría'}
                           {p.is_featured && ' · Destacado'}
                           {p.is_new && ' · Nuevo'}
                           {(p.is_on_sale || p.compare_at_price) && ' · Oferta'}
                         </span>
+                        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:hidden">
+                          <span className="font-semibold tabular-nums">{formatCOP(p.price)}</span>
+                          <span className={stock === 0 ? 'font-semibold text-danger' : 'text-graphite'}>{stock} und.</span>
+                          <ProductStatusBadge status={p.status} soldOut={stock === 0} />
+                        </span>
                       </span>
                     </Link>
                   </td>
-                  <td className={`${td} tabular-nums`}>
+                  <td className={`${td} hidden tabular-nums whitespace-nowrap sm:table-cell`}>
                     {formatCOP(p.price)}
                     {p.compare_at_price && <span className="block text-xs text-graphite line-through">{formatCOP(p.compare_at_price)}</span>}
                   </td>
-                  <td className={`${td} tabular-nums`}>
+                  <td className={`${td} hidden tabular-nums sm:table-cell`}>
                     <span className={stock === 0 ? 'font-semibold text-danger' : ''}>{stock}</span>
                     <span className="block text-xs text-graphite">{p.product_variants.filter((v) => v.is_active).length} variantes</span>
                   </td>
-                  <td className={td}>
+                  <td className={`${td} hidden sm:table-cell`}>
                     <ProductStatusBadge status={p.status} soldOut={stock === 0} />
                   </td>
                   <td className={`${td} text-right`}>
-                    <div className="flex justify-end gap-1">
+                    <div className="flex flex-col items-end gap-1 sm:flex-row sm:justify-end">
                       <Button size="sm" variant="ghost" onClick={() => toggle(p)} loading={busy === p.id}>
                         {p.status === 'active' ? 'Deshabilitar' : 'Publicar'}
                       </Button>
-                      <ButtonLink size="sm" variant="ghost" to={`/admin/productos/${p.id}`}>Editar</ButtonLink>
+                      <ButtonLink size="sm" variant="ghost" className="max-sm:hidden" to={`/admin/productos/${p.id}`}>Editar</ButtonLink>
                       {isAdmin && (
                         <Button size="sm" variant="ghost" className="text-danger" onClick={() => setToDelete(p)} aria-label={`Eliminar ${p.name}`}>
                           <Icon name="trash" size={16} />

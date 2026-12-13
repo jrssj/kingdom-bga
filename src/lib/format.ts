@@ -7,7 +7,8 @@ const copFormatter = new Intl.NumberFormat('es-CO', {
 
 /** Formatea un valor entero en pesos colombianos: 89000 -> "$ 89.000" */
 export function formatCOP(value: number): string {
-  return copFormatter.format(Math.round(value)).replace(/ /g, ' ')
+  // Espacio no separable: «$» y la cifra nunca se separan en dos líneas.
+  return copFormatter.format(Math.round(value)).replace(/\s/g, '\u00a0')
 }
 
 const dateTimeFormatter = new Intl.DateTimeFormat('es-CO', {

@@ -23,7 +23,7 @@ const order = {
 describe('mensaje de WhatsApp', () => {
   it('incluye todos los datos del pedido de forma legible', () => {
     const msg = buildOrderMessage(order, 'KINGDOM BGA')
-    for (const part of ['KB-261213-1001', 'Ana Pérez', '573001234567', 'Bucaramanga', 'Calle 1 # 2-3', 'Cabecera', 'Camiseta Oversize', 'Talla: M', 'Color: Negro', 'Cantidad: 2', '$ 89.000', '$ 178.000']) {
+    for (const part of ['KB-261213-1001', 'Ana Pérez', '573001234567', 'Bucaramanga', 'Calle 1 # 2-3', 'Cabecera', 'Camiseta Oversize', 'Talla: M', 'Color: Negro', 'Cantidad: 2', '$\u00a089.000', '$\u00a0178.000']) {
       expect(msg).toContain(part)
     }
     expect(msg).not.toContain('*Pérez*') // el formato de WhatsApp escrito por el cliente se neutraliza
@@ -66,7 +66,7 @@ describe('validación del checkout', () => {
 
 describe('utilidades', () => {
   it('formatea pesos y celulares', () => {
-    expect(formatCOP(89000)).toBe('$ 89.000')
+    expect(formatCOP(89000)).toBe('$\u00a089.000')
     expect(formatPhone('573001234567')).toBe('+57 300 123 4567')
   })
   it('crea slugs y limpia términos de búsqueda', () => {

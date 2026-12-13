@@ -61,6 +61,30 @@ export default function InventoryPage() {
               text={onlyLow ? undefined : 'Agrega tallas y colores desde la ficha de cada producto.'}
             />
           ) : (
+            <>
+            <ul className="space-y-2 sm:hidden">
+              {rows.map((r) => {
+                const threshold = r.low_stock_threshold ?? generalThreshold
+                const tone = r.stock === 0 ? 'bg-danger-soft text-danger' : r.stock <= threshold ? 'bg-warning-soft text-warning' : 'bg-success-soft text-success'
+                return (
+                  <li key={r.id} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3">
+                    <span className="min-w-0 flex-1">
+                      <Link to={`/admin/productos/${r.product.id}`} className="block truncate font-medium">{r.product.name}</Link>
+                      <span className="flex items-center gap-1.5 text-sm text-graphite">
+                        Talla {r.size.name} ·
+                        <span className="size-3 rounded-full ring-1 ring-black/15" style={{ backgroundColor: r.color.hex }} aria-hidden="true" />
+                        {r.color.name}
+                      </span>
+                      <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${tone}`}>
+                        {r.stock === 0 ? 'Agotado' : `${r.stock} und.`}
+                      </span>
+                    </span>
+                    <Button size="sm" variant="outline" onClick={() => setEditing(r)}>Ajustar</Button>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="hidden sm:block">
             <Table label="Inventario por variante">
               <thead>
                 <tr>
@@ -101,6 +125,8 @@ export default function InventoryPage() {
                 })}
               </tbody>
             </Table>
+            </div>
+            </>
           )}
         </div>
         <MovementsCard refreshKey={refreshKey} />

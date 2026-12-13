@@ -58,10 +58,11 @@ export function ProductStatusBadge({ status, soldOut }: { status: ProductStatus;
   return <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone}`}>{PRODUCT_STATUS_LABEL[status]}</span>
 }
 
-export function Table({ children, label }: { children: ReactNode; label: string }) {
+/** responsive: en móvil la tabla se ajusta a la pantalla (las columnas secundarias se ocultan con sm:table-cell). */
+export function Table({ children, label, responsive = false }: { children: ReactNode; label: string; responsive?: boolean }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-line bg-surface">
-      <table className="w-full min-w-[640px] text-left text-sm" aria-label={label}>
+      <table className={`w-full text-left text-sm ${responsive ? 'sm:min-w-[640px]' : 'min-w-[640px]'}`} aria-label={label}>
         {children}
       </table>
     </div>
