@@ -2,7 +2,9 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 export function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>
+  // Si la página define su propio ancho máximo (p. ej. textos legales), ese manda.
+  const width = /(^|\s)max-w-/.test(className) ? '' : 'max-w-[1440px]'
+  return <div className={`mx-auto w-full ${width} px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>
 }
 
 export function SectionHeading({
