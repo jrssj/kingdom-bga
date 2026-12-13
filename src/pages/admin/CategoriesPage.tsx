@@ -54,12 +54,12 @@ export default function CategoriesPage() {
           action={<Button onClick={() => setEditing('new')}>Crear categoría</Button>}
         />
       ) : (
-        <Table label="Categorías">
+        <Table label="Categorías" responsive>
           <thead>
             <tr>
               <th className={th}>Nombre</th>
-              <th className={th}>URL</th>
-              <th className={th}>Orden</th>
+              <th className={`${th} hidden sm:table-cell`}>URL</th>
+              <th className={`${th} hidden sm:table-cell`}>Orden</th>
               <th className={th}>Estado</th>
               <th className={`${th} text-right`}>Acciones</th>
             </tr>
@@ -70,8 +70,8 @@ export default function CategoriesPage() {
                 <td className={td}>
                   <span className={c.parent_id ? 'pl-6 text-graphite before:mr-2 before:content-["↳"]' : 'font-semibold'}>{c.name}</span>
                 </td>
-                <td className={`${td} text-graphite`}>/categoria/{c.slug}</td>
-                <td className={`${td} tabular-nums`}>{c.sort_order}</td>
+                <td className={`${td} hidden text-graphite sm:table-cell`}>/categoria/{c.slug}</td>
+                <td className={`${td} hidden tabular-nums sm:table-cell`}>{c.sort_order}</td>
                 <td className={td}>
                   {c.is_active ? (
                     <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">Visible</span>
@@ -80,8 +80,10 @@ export default function CategoriesPage() {
                   )}
                 </td>
                 <td className={`${td} text-right`}>
-                  <Button size="sm" variant="ghost" onClick={() => setEditing(c)}>Editar</Button>
-                  <Button size="sm" variant="ghost" className="text-danger" onClick={() => setToDelete(c)}>Eliminar</Button>
+                  <div className="flex flex-col items-end sm:flex-row sm:justify-end">
+                    <Button size="sm" variant="ghost" onClick={() => setEditing(c)}>Editar</Button>
+                    <Button size="sm" variant="ghost" className="text-danger" onClick={() => setToDelete(c)}>Eliminar</Button>
+                  </div>
                 </td>
               </tr>
             ))}

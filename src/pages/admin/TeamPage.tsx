@@ -10,9 +10,9 @@ import { listTeam, setRole } from '../../services/admin'
 import type { UserRole } from '../../types/domain'
 
 const ROLE_LABEL: Record<UserRole, string> = {
-  admin: 'Administrador (todo)',
-  staff: 'Personal (productos, inventario y pedidos)',
-  customer: 'Sin acceso al panel',
+  admin: 'Administrador',
+  staff: 'Personal',
+  customer: 'Sin acceso',
 }
 
 /**
@@ -50,11 +50,11 @@ export default function TeamPage() {
       ) : loading && !data ? (
         <Skeleton className="h-40 rounded-xl" />
       ) : (
-        <Table label="Equipo">
+        <Table label="Equipo" responsive>
           <thead>
             <tr>
               <th className={th}>Cuenta</th>
-              <th className={th}>Desde</th>
+              <th className={`${th} hidden sm:table-cell`}>Desde</th>
               <th className={th}>Rol</th>
             </tr>
           </thead>
@@ -62,10 +62,10 @@ export default function TeamPage() {
             {(data ?? []).map((p) => (
               <tr key={p.id}>
                 <td className={td}>
-                  <span className="font-medium">{p.email ?? p.id}</span>
+                  <span className="font-medium break-all">{p.email ?? p.id}</span>
                   {p.id === session?.user.id && <span className="ml-2 text-xs text-graphite">(tú)</span>}
                 </td>
-                <td className={`${td} text-graphite`}>{formatDate(p.created_at)}</td>
+                <td className={`${td} hidden text-graphite sm:table-cell`}>{formatDate(p.created_at)}</td>
                 <td className={td}>
                   <select
                     value={p.role}
@@ -82,7 +82,12 @@ export default function TeamPage() {
           </tbody>
         </Table>
       )}
-      <p className="mt-4 text-sm text-graphite">No es posible quitar el rol al último administrador.</p>
+      <dl className="mt-4 space-y-1 text-sm text-graphite">
+        <div><dt className="inline font-semibold text-ink">Administrador:</dt> <dd className="inline">todo el panel, incluida la configuración, los datos personales y el equipo.</dd></div>
+        <div><dt className="inline font-semibold text-ink">Personal:</dt> <dd className="inline">productos, categorías, inventario y pedidos.</dd></div>
+        <div><dt className="inline font-semibold text-ink">Sin acceso:</dt> <dd className="inline">no puede entrar al panel.</dd></div>
+        <div>No es posible quitar el rol al último administrador.</div>
+      </dl>
     </>
   )
 }
