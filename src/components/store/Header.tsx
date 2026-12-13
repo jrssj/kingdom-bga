@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useCart } from '../../context/CartContext'
 import { useSettings } from '../../context/SettingsContext'
 import { useAsync } from '../../hooks/useAsync'
 import { fetchCategories } from '../../services/catalog'
 import { Icon } from '../ui/Icon'
-import { Drawer } from '../ui/Modal'
 import { Logo } from './Logo'
 import { SearchDialog } from './SearchDialog'
+import { StorePanel } from './StorePanel'
+import { useCartValueMotion } from './useCartValueMotion'
 
 const baseLinks = [
   { to: '/tienda', label: 'Tienda' },
@@ -17,109 +18,128 @@ const baseLinks = [
 
 export function Header() {
   const cart = useCart()
-  const { settings } = useSettings()
+  const { settings, storeName } = useSettings()
   const { data: categories } = useAsync(fetchCategories, [])
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [bump, setBump] = useState(false)
-  const location = useLocation()
+  const [compact, setCompact] = useState(false)
+  const mastheadAnchor = useRef<HTMLSpanElement>(null)
+  const countMark = useCartValueMotion<HTMLSpanElement>(cart.count, 'increase')
+  const { key: routeKey } = useLocation()
 
-  const topCategories = (categories ?? []).filter((c) => !c.parent_id).slice(0, 3)
+  const collections = (categories ?? []).filter((category) => !category.parent_id)
+  const closeMenu = () => setMenuOpen(false)
 
-  useEffect(() => setMenuOpen(false), [location.pathname])
-
-  // Microinteracción: el contador del carrito "salta" al agregar productos.
   useEffect(() => {
-    if (!cart.count) return
-    setBump(true)
-    const t = window.setTimeout(() => setBump(false), 300)
-    return () => window.clearTimeout(t)
-  }, [cart.count])
+    setMenuOpen(false)
+    setSearchOpen(false)
+  }, [routeKey])
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative py-1 text-[0.95rem] font-medium transition-colors hover:text-royal ${isActive ? 'text-royal' : ''}`
+  useEffect(() => {
+    const anchor = mastheadAnchor.current
+    if (!anchor || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(([entry]) => setCompact(!entry.isIntersecting), {
+      rootMargin: '24px 0px 0px',
+    })
+    observer.observe(anchor)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <>
-      {settings?.announcement_text && (
-        <div className="bg-royal px-4 py-2 text-center text-[0.8rem] font-medium text-white">{settings.announcement_text}</div>
-      )}
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:h-18 lg:px-10">
+      {settings?.announcement_text && <div className="store-announcement">{settings.announcement_text}</div>}
+      <span className="store-masthead-anchor" ref={mastheadAnchor} aria-hidden="true" />
+      <header className="store-masthead" data-compact={compact || undefined}>
+        <div className="store-masthead__grid">
           <button
             type="button"
-            className="-ml-2 rounded-md p-2 hover:bg-ink/5 lg:hidden"
+            className="store-masthead__action store-masthead__menu"
             onClick={() => setMenuOpen(true)}
             aria-label="Abrir menú"
+            aria-haspopup="dialog"
+            aria-controls="store-menu"
+            aria-expanded={menuOpen}
           >
-            <Icon name="menu" />
+            <span className="store-masthead__menu-icon" aria-hidden="true"><i /><i /></span>
+            <span className="store-masthead__word">Menú</span>
           </button>
-
-          <Logo />
-
-          <nav className="ml-10 hidden items-center gap-7 lg:flex" aria-label="Principal">
-            {baseLinks.map((l) => (
-              <NavLink key={l.to} to={l.to} className={linkClass}>
-                {l.label}
-              </NavLink>
-            ))}
-            {topCategories.map((c) => (
-              <NavLink key={c.id} to={`/categoria/${c.slug}`} className={linkClass}>
-                {c.name}
-              </NavLink>
+          <Logo className="store-masthead__logo" />
+          <nav className="store-masthead__nav" aria-label="Principal">
+            {baseLinks.map(({ to, label }) => (
+              <NavLink key={to} to={to} end>{label}</NavLink>
             ))}
           </nav>
-
-          <div className="ml-auto flex items-center gap-1">
+          <div className="store-masthead__actions">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 rounded-md p-2 hover:bg-ink/5 sm:border sm:border-line sm:bg-surface sm:px-3 sm:hover:border-ink/40 sm:hover:bg-surface"
+              className="store-masthead__action"
               aria-label="Buscar productos"
+              aria-haspopup="dialog"
+              aria-controls="store-search"
+              aria-expanded={searchOpen}
             >
-              <Icon name="search" size={19} />
-              <span className="hidden w-36 text-left text-sm text-graphite md:inline">Buscar prendas</span>
+              <Icon name="search" size={20} />
+              <span className="store-masthead__word">Buscar</span>
             </button>
             <button
               type="button"
               onClick={cart.open}
-              className="relative rounded-md p-2 hover:bg-ink/5"
-              aria-label={`Abrir carrito, ${cart.count} ${cart.count === 1 ? 'artículo' : 'artículos'}`}
+              className="store-masthead__action store-masthead__bag"
+              aria-label={'Abrir carrito, ' + cart.count + ' ' + (cart.count === 1 ? 'artículo' : 'artículos')}
+              aria-haspopup="dialog"
+              aria-controls="store-cart"
+              aria-expanded={cart.isOpen}
             >
-              <Icon name="bag" size={22} />
-              {cart.count > 0 && (
-                <span
-                  className={`absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-royal px-1 text-[0.7rem] font-bold leading-5 text-white transition-transform ${
-                    bump ? 'scale-125' : 'scale-100'
-                  }`}
-                >
-                  {cart.count > 99 ? '99+' : cart.count}
-                </span>
-              )}
+              <Icon name="bag" size={21} />
+              <span ref={countMark} className="store-masthead__count" aria-hidden="true">
+                {cart.count > 99 ? '99+' : cart.count}
+              </span>
             </button>
           </div>
         </div>
       </header>
 
-      <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} title="Menú" side="left">
-        <nav className="flex flex-col px-5 py-4" aria-label="Menú móvil">
-          {[...baseLinks, ...(categories ?? []).filter((c) => !c.parent_id).map((c) => ({ to: `/categoria/${c.slug}`, label: c.name }))].map(
-            (l) => (
-              <NavLink key={l.to} to={l.to} className="display-tight border-b border-line py-4 text-3xl hover:text-royal">
-                {l.label}
-              </NavLink>
-            ),
-          )}
-          <Link to="/carrito" className="mt-6 text-sm font-semibold">
-            Ver carrito ({cart.count})
-          </Link>
-          {settings?.instagram_url && (
-            <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm">
-              <Icon name="instagram" size={18} /> Instagram
-            </a>
-          )}
-        </nav>
-      </Drawer>
+      <StorePanel id="store-menu" variant="menu" open={menuOpen} onClose={closeMenu} title="Menú">
+        <div className="store-menu">
+          <div className="store-menu__main">
+            <nav aria-label="Tienda y colecciones">
+              <ul className="store-menu__links">
+                {[{ to: '/tienda', label: 'Tienda' }, ...collections.map((category) => ({
+                  to: '/categoria/' + category.slug,
+                  label: category.name,
+                }))].map(({ to, label }, index) => (
+                  <li key={to} style={{ '--menu-delay': Math.min(index, 5) * 35 + 'ms' } as CSSProperties}>
+                    <NavLink to={to} onClick={closeMenu}>
+                      <span>{label}</span>
+                      <Icon name="arrowUp" size={28} strokeWidth={1.5} className="store-menu__arrow" />
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav className="store-menu__utility" aria-label="Más opciones">
+              {baseLinks.slice(1).map(({ to, label }) => (
+                <NavLink key={to} to={to} onClick={closeMenu}>{label}</NavLink>
+              ))}
+              <Link to="/carrito" onClick={closeMenu}>Ver carrito ({cart.count})</Link>
+              {settings?.instagram_url && (
+                <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer">
+                  Instagram <Icon name="external" size={14} />
+                </a>
+              )}
+            </nav>
+          </div>
+          <div className="store-menu__visual" aria-hidden="true">
+            {settings?.hero_image_url ? (
+              <img src={settings.hero_image_url} alt="" loading="lazy" width={800} height={1000} />
+            ) : (
+              <span className="display">{storeName.split(' ')[0]}</span>
+            )}
+          </div>
+        </div>
+      </StorePanel>
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   )

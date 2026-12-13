@@ -69,7 +69,7 @@ export default function CheckoutPage() {
     if (errors[key as string]) setErrors(({ [key as string]: _removed, ...rest }) => rest)
   }
 
-  const scrollTop = () => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const scrollTop = () => topRef.current?.scrollIntoView({ block: 'start' })
 
   const review = (e: FormEvent) => {
     e.preventDefault()
@@ -306,7 +306,7 @@ export default function CheckoutPage() {
                 }
               />
 
-              <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={checking || blocked}>
+              <Button type="submit" size="lg" className="w-full rounded-none sm:w-auto" disabled={checking || blocked}>
                 Revisar pedido
               </Button>
               {blocked && (
@@ -317,7 +317,7 @@ export default function CheckoutPage() {
             </form>
           ) : (
             <div className="space-y-6">
-              <section className="rounded-lg border border-line bg-surface p-5">
+              <section className="border border-line bg-surface p-5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-bold">Datos de entrega</h2>
                   <button type="button" onClick={() => setStep('form')} className="text-sm font-semibold underline underline-offset-4">
@@ -346,7 +346,7 @@ export default function CheckoutPage() {
                 <Button
                   size="lg"
                   variant="whatsapp"
-                  className="flex-1"
+                  className="flex-1 rounded-none"
                   onClick={finalize}
                   loading={submitting}
                   disabled={!whatsappReady || blocked}
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
         </div>
 
         <aside className="lg:col-span-5" aria-label="Resumen del pedido">
-          <div className="rounded-lg border border-line bg-surface p-5 lg:sticky lg:top-24">
+          <div className="border border-line bg-surface p-5 lg:sticky lg:top-24">
             <h2 className="font-bold">Resumen del pedido</h2>
             <ul className="mt-4 divide-y divide-line">
               {cart.items.map((i) => (

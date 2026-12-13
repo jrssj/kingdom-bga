@@ -15,20 +15,20 @@ export function CookieConsent() {
         <section
           role="region"
           aria-label="Aviso de cookies"
-          className="fixed inset-x-3 bottom-3 z-50 animate-rise rounded-lg border border-line bg-surface p-4 shadow-2xl sm:p-5 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md"
+          className="fixed inset-x-3 bottom-3 z-50 border border-ink bg-surface p-3 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm sm:p-4"
         >
-          <h2 className="font-bold">Tu privacidad, tus reglas</h2>
+          <h2 className="font-bold">Preferencias de cookies</h2>
           <p className="mt-1.5 text-sm leading-snug text-ink/80 sm:leading-relaxed">
-            Usamos almacenamiento necesario para el carrito. Con tu permiso, también cookies analíticas y de marketing. Puedes cambiarlo cuando quieras. <Link to="/legal/cookies" className="font-semibold underline underline-offset-2">Política de cookies</Link>
+            Guardamos tu carrito. Tú eliges si permites cookies de analítica y marketing. <Link to="/legal/cookies" className="font-semibold underline underline-offset-2">Política de cookies</Link>
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <Button variant="primary" size="sm" className="h-10" onClick={acceptAll}>
+            <Button variant="primary" size="sm" className="h-11 rounded-none" onClick={acceptAll}>
               Aceptar todas
             </Button>
-            <Button variant="outline" size="sm" className="h-10" onClick={rejectOptional}>
+            <Button variant="outline" size="sm" className="h-11 rounded-none" onClick={rejectOptional}>
               Rechazar
             </Button>
-            <Button variant="ghost" size="sm" className="col-span-2 underline underline-offset-2" onClick={openPreferences}>
+            <Button variant="ghost" size="sm" className="col-span-2 h-11 rounded-none underline underline-offset-2" onClick={openPreferences}>
               Configurar preferencias
             </Button>
           </div>

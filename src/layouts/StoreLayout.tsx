@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { CartDrawer } from '../components/store/CartDrawer'
 import { CookieConsent } from '../components/store/CookieConsent'
 import { Footer } from '../components/store/Footer'
@@ -10,9 +10,6 @@ import { trackPageView } from '../lib/trackers'
 export function StoreLayout() {
   const { pathname, search } = useLocation()
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }, [pathname])
 
   useEffect(() => {
     trackPageView(pathname + search)
@@ -27,13 +24,14 @@ export function StoreLayout() {
         Saltar al contenido
       </a>
       <Header />
-      <main id="contenido" className="flex-1">
+      <main id="contenido" tabIndex={-1} className="flex-1">
         <Outlet />
       </main>
       <Footer />
       <CartDrawer />
       <WhatsAppFab />
       <CookieConsent />
+      <ScrollRestoration />
     </div>
   )
 }

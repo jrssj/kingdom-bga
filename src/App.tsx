@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { ProductRouteSkeleton } from './components/store/ProductTransition'
 import { PageLoader } from './components/ui/Spinner'
 import { ConsentProvider } from './context/ConsentContext'
 import { CartProvider } from './context/CartContext'
@@ -38,7 +39,7 @@ const router = createBrowserRouter([
       { path: 'ofertas', element: withSuspense(<CatalogPage preset="sale" />) },
       { path: 'categoria/:category', element: withSuspense(<CatalogPage />) },
       { path: 'categoria/:category/:subcategory', element: withSuspense(<CatalogPage />) },
-      { path: 'producto/:slug', element: withSuspense(<ProductPage />) },
+      { path: 'producto/:slug', element: <Suspense fallback={<ProductRouteSkeleton />}><ProductPage /></Suspense> },
       { path: 'carrito', element: withSuspense(<CartPage />) },
       { path: 'checkout', element: withSuspense(<CheckoutPage />) },
       { path: 'pedido/:orderNumber', element: withSuspense(<OrderPlacedPage />) },

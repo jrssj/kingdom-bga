@@ -36,7 +36,8 @@ export default function CatalogPage({ preset }: { preset?: 'new' | 'sale' }) {
   const sizes = useAsync(fetchSizes, [])
   const colors = useAsync(fetchColors, [])
 
-  const sort = (params.get('orden') as SortOption) in SORT_LABELS ? (params.get('orden') as SortOption) : 'newest'
+  const order = params.get('orden') as SortOption
+  const sort = Object.hasOwn(SORT_LABELS, order) ? order : 'newest'
   const sizeIds = params.getAll('talla').filter(isUuid)
   const color = params.get('color') && isUuid(params.get('color')!) ? params.get('color')! : undefined
   const minPrice = toInt(params.get('min'))
@@ -114,7 +115,7 @@ export default function CatalogPage({ preset }: { preset?: 'new' | 'sale' }) {
   const update = (mutate: (p: URLSearchParams) => void) => {
     const next = new URLSearchParams(params)
     mutate(next)
-    setParams(next, { replace: true })
+    setParams(next, { replace: true, preventScrollReset: true })
   }
 
   const toggleSize = (id: string) =>
@@ -178,13 +179,13 @@ export default function CatalogPage({ preset }: { preset?: 'new' | 'sale' }) {
 
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-4">
         <div>
-          <h1 className="display-tight text-5xl sm:text-7xl">{title}</h1>
+          <h1 className="display-tight break-words text-[clamp(2.7rem,8vw,7rem)]">{title}</h1>
           <p className="mt-2 text-sm text-graphite" aria-live="polite">
             {loading && !products ? 'Cargando productos…' : `${total} ${total === 1 ? 'producto' : 'productos'}`}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" className="lg:hidden" icon={<Icon name="filter" size={16} />} onClick={() => setFiltersOpen(true)}>
+          <Button variant="outline" size="sm" className="min-h-11 rounded-none lg:hidden" icon={<Icon name="filter" size={16} />} onClick={() => setFiltersOpen(true)}>
             Filtrar{activeCount ? ` (${activeCount})` : ''}
           </Button>
           <label className="flex items-center gap-2 text-sm">
@@ -192,7 +193,7 @@ export default function CatalogPage({ preset }: { preset?: 'new' | 'sale' }) {
             <select
               value={sort}
               onChange={(e) => update((p) => (e.target.value === 'newest' ? p.delete('orden') : p.set('orden', e.target.value)))}
-              className="h-9 rounded-md border border-line bg-surface px-2 text-sm font-medium"
+              className="h-11 border border-ink bg-surface px-2 text-sm font-medium"
               aria-label="Ordenar productos"
             >
               {Object.entries(SORT_LABELS).map(([v, l]) => (
@@ -207,7 +208,7 @@ export default function CatalogPage({ preset }: { preset?: 'new' | 'sale' }) {
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
             to={`/categoria/${currentCategory!.slug}`}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium ${!subcategory ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}
+            className={`inline-flex min-h-11 items-center border px-4 py-1.5 text-sm font-medium ${!subcategory ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}
           >
             Todo
           </Link>
@@ -215,7 +216,7 @@ export default function CatalogPage({ preset }: { preset?: 'new' | 'sale' }) {
             <Link
               key={s.id}
               to={`/categoria/${currentCategory!.slug}/${s.slug}`}
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium ${subcategory === s.slug ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}
+              className={`inline-flex min-h-11 items-center border px-4 py-1.5 text-sm font-medium ${subcategory === s.slug ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}
             >
               {s.name}
             </Link>
@@ -330,7 +331,7 @@ function FilterPanel(props: {
                 type="button"
                 aria-pressed={on}
                 onClick={() => props.onToggleSize(s.id)}
-                className={`h-10 min-w-11 rounded-md border px-3 text-sm font-semibold transition-colors ${
+                className={`h-11 min-w-11 border px-3 text-sm font-semibold transition-colors ${
                   on ? 'border-ink bg-ink text-white' : 'border-line bg-surface hover:border-ink'
                 }`}
               >
@@ -355,7 +356,7 @@ function FilterPanel(props: {
                 aria-label={c.name}
                 title={c.name}
                 onClick={() => props.onColor(on ? null : c.id)}
-                className={`size-8 rounded-full ring-1 ring-ink/20 ring-offset-2 ring-offset-paper transition-shadow ${on ? 'ring-2 ring-ink' : ''}`}
+                className={`size-10 rounded-full ring-1 ring-ink/20 ring-offset-2 ring-offset-paper transition-shadow ${on ? 'ring-2 ring-ink' : ''}`}
                 style={{ backgroundColor: c.hex }}
               />
             )
@@ -373,7 +374,7 @@ function FilterPanel(props: {
               aria-label="Precio mínimo"
               value={min}
               onChange={(e) => setMin(e.target.value.replace(/\D/g, '').slice(0, 9))}
-              className="h-10 w-full rounded-md border border-line bg-surface px-3 text-sm"
+              className="h-11 min-w-0 w-full border border-line bg-surface px-3 text-sm"
             />
             <span className="text-graphite">–</span>
             <input
@@ -382,7 +383,7 @@ function FilterPanel(props: {
               aria-label="Precio máximo"
               value={max}
               onChange={(e) => setMax(e.target.value.replace(/\D/g, '').slice(0, 9))}
-              className="h-10 w-full rounded-md border border-line bg-surface px-3 text-sm"
+              className="h-11 min-w-0 w-full border border-line bg-surface px-3 text-sm"
             />
           </div>
           <Button type="submit" variant="outline" size="sm" className="w-full">

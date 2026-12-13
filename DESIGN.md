@@ -1,6 +1,6 @@
 ---
 name: KINGDOM BGA
-description: Streetwear y formal de Bucaramanga. Tienda con titulares de póster y cierre por WhatsApp.
+description: Streetwear y formal de Bucaramanga. Cartel de calle en movimiento, con catálogo y cierre por WhatsApp.
 colors:
   paper: "#f3f3f0"
   ink: "#000000"
@@ -80,126 +80,46 @@ components:
     padding: "20px"
 ---
 
-# Design System: KINGDOM BGA
+# Sistema de diseño de KINGDOM BGA
 
-> **Paleta y logotipo provisionales.** El propietario tiene logo y colores oficiales pendientes de entrega (ver PRODUCT.md). Cuando lleguen, se reemplazan los valores de `royal*` y el logotipo tipográfico; la estructura, la tipografía y las reglas de abajo se mantienen.
+> Identidad provisional. El propietario puede cargar su logo oficial desde el panel. La paleta oficial sigue pendiente.
 
-## Overview
+## El cartel de la calle en movimiento
 
-**Creative North Star: "El cartel de la calle"**
+KINGDOM es una marca urbana de Bucaramanga. La portada parte de un cartel urbano con tinta negra, una plancha azul real y un wordmark que atraviesa ambos planos. La corona provisional sale de las marcas de registro de la plancha. La fotografía de portada configurada desde el panel toma ese espacio cuando existe.
 
-La tienda habla como un cartel pegado en una pared de Bucaramanga: titulares enormes, ultracondensados y en mayúsculas, que se leen desde lejos. Todo lo demás se calla. El fondo papel frío y el negro puro dejan que la ropa y las fotos pongan el color. El azul real es la corona, y se reserva para la acción, el foco y las ofertas.
+«Rule your style.» es la firma provisional de la portada. «Pa' los que chirrean de verdad» pertenece a la voz de KINGDOM y aparece cuando el propietario la usa en los textos configurables. Los botones y mensajes de compra hablan en español de Colombia, con verbos y términos naturales como «Ver la colección», «Talla», «Carrito» y «Revisar pedido».
 
-La energía está en la tipografía, no en la decoración. No hay degradados, sombras de tarjeta ni ilustraciones de relleno. Una sola animación de entrada, el wordmark KINGDOM que sube letra por letra, es el momento memorable. El resto del movimiento responde a lo que hace el usuario: abrir el carrito, cambiar la talla, confirmar.
+## Color y forma
 
-El panel `/admin` es otra superficie, de modo **Operate**. Mantiene la tipografía y el azul, pero se vuelve sobrio: barra lateral en tinta, fondo `admin-bg`, tarjetas blancas y tablas densas para escanear rápido.
+- Papel `#F3F3F0` para lectura, catálogo y espacio alrededor de la fotografía. Tinta `#000000` para texto, estructura y acciones primarias. El cartel usa un negro azulado de escena `#08090E` y conserva negro puro en la interfaz.
+- Azul real `#2B3FE0` para la plancha de campaña, promoción, foco sobre papel, acciones y oferta. Los estados semánticos conservan los colores existentes.
+- Grafito `#5E5E5A` sobre papel para metadatos, ayudas y etiquetas secundarias. Blanco `#FFFFFF` para texto sobre tinta y superficies de lectura.
+- Los planos se distinguen por contraste, recortes y líneas de registro. Los marcos de producto, botones editoriales y paneles de tienda usan cortes rectos. La interfaz muestra un foco de alto contraste acorde con el fondo.
 
-**Key Characteristics:**
-- Titulares de póster: Archivo al 62 % de ancho, peso 850, en mayúsculas.
-- Monocromo frío (papel, tinta, grafito) con un solo acento: el azul real.
-- Las fotos de producto son el único color abundante.
-- Plano: sin sombras decorativas. La profundidad viene de bordes de 1 px y del contraste de superficies.
-- Los datos pendientes se muestran como tales (`[PENDIENTE: …]`), nunca inventados.
+## Tipografía y fotografía
 
-## Colors
+Archivo Variable autoalojada unifica titulares, interfaz y administración. El cartel llega a peso 900 y ancho 62 %. La entrada cambia los ejes de peso y ancho sin dividir el texto accesible. El catálogo y las fichas usan títulos condensados con un ritmo más corto. Los textos largos usan el ancho normal. Precios, cantidades y totales se alinean con cifras tabulares y se formatean en pesos colombianos sin decimales.
 
-Monocromo frío con un único acento azul real.
+La foto de portada atraviesa parcialmente el titular y admite recorte. Las fotos de campaña y categoría pueden moverse dentro de su plano. La ficha y el zoom protegen la lectura del detalle con la foto auténtica. Cuando faltan imágenes se usa gráfica original para las escenas editoriales y una indicación de foto pendiente en el producto. Las fichas, imágenes, variantes, promociones y disponibilidad vienen del catálogo y de la configuración del propietario.
 
-### Primary
-- **Azul real** (#2b3fe0): botón "Comprar por WhatsApp" secundario, foco de teclado, enlaces de acción, insignia de oferta, barras del gráfico del panel. Contraste AA sobre blanco y papel.
-- **Azul real profundo** (#1b2aa8): hover de los botones azules y texto sobre `royal-soft`.
-- **Azul real suave** (#e6e9fd): fondos de avisos informativos y de la casilla de efecto de inventario.
+## Jerarquía de la tienda
 
-### Neutral
-- **Papel** (#f3f3f0): fondo de la tienda. Frío, para no teñir las prendas.
-- **Tinta** (#000000): texto, titulares y botón primario. Negro puro, no un casi-negro.
-- **Grafito** (#5e5e5a): texto secundario, metadatos y etiquetas de formulario (AA sobre papel).
-- **Línea** (#d9d9d4): bordes de 1 px, divisores y contorno de inputs.
-- **Superficie** (#ffffff): tarjetas, modales, drawer del carrito y tablas.
-- **Fondo del panel** (#f6f6f4): solo en `/admin`.
+1. El cartel ofrece acceso inmediato a la tienda y a novedades.
+2. Las colecciones toman su nombre, enlace e imagen de Supabase. La puesta en página alterna proporciones y cambia el tratamiento de formal cuando existe.
+3. La galería ofrece exploración horizontal y una vista en cuadrícula. El catálogo ofrece filtros, búsqueda, precio, stock y acceso directo a cada ficha.
+4. La promoción toma su mensaje, CTA e imagen del panel. Luego aparecen las condiciones de compra y contacto disponibles.
 
-### Estados
-- **Peligro** (#b42318 / #fdecea): errores, agotado, cancelar.
-- **Éxito** (#0f7b3e / #e5f4ec): pedido registrado, guardado.
-- **Advertencia** (#8a4b00 / #fdf1df): stock bajo, datos pendientes antes de publicar.
+La ficha y el carrito dan prioridad a talla, color, precio y stock. La apertura del menú muestra rutas con espacio para navegar por teclado o con una mano. La revisión y el resumen del pedido mantienen el enfoque en la compra. El pedido se registra en la base antes de abrir WhatsApp, donde la tienda confirma disponibilidad, envío y pago.
 
-### Named Rules
-**The One Crown Rule.** El azul real es el único color de marca en pantalla. Si un elemento nuevo pide color, usa tinta. El azul se gana por ser acción, foco u oferta.
-**The Clothes Bring Color Rule.** Ningún fondo de sección lleva color saturado. El color abundante solo entra con las fotos de producto.
+## Accesibilidad y contenido
 
-## Typography
+El objetivo es WCAG 2.1 AA. Las rutas, encabezados, nombres de controles y estados son semánticos. Los diálogos contienen el foco, cierran con Escape y devuelven el foco a su origen. El texto dividido queda oculto a lectores de pantalla y tiene encabezados semánticos equivalentes. La preferencia de movimiento reducido apaga la apertura, las escenas de scroll, la transición compartida y la trama WebGL.
 
-**Familia única:** Archivo Variable (autoalojada, con eje de ancho `wdth`), con respaldo `ui-sans-serif, system-ui`. Una sola familia que cambia de carácter con el eje de ancho: condensada para gritar, normal para leer.
+Los estados de error, carga, vacío, sin fotos y agotado tienen tratamiento explícito y legible. La tienda muestra precios, descuentos, fotografías, disponibilidad y contacto reales. Se conserva la marca `[PENDIENTE: …]` en datos legales o comerciales sin completar y `[DEMO]` en el entorno de pruebas.
 
-### Hierarchy
-- **Display** (`.display`: 850, ancho 62 %, interlineado 0,86, mayúsculas): wordmark KINGDOM del hero, titulares de sección de la tienda, número del pedido registrado, 404.
-- **Display tight** (`.display-tight`: 800, ancho 70 %, interlineado 0,95, mayúsculas): títulos de página (catálogo, producto, legales, checkout) y títulos del panel.
-- **Title** (600–700, 1–1,25 rem): nombres de producto, encabezados de tarjeta y h2 legales (`.prose-legal h2`, 1,25 rem en negrita).
-- **Body** (400, 1 rem, interlineado 1,5; legales con `leading-relaxed` y tinta al 85 %): textos y descripciones. Medida de hasta ~70 caracteres (`max-w-prose`/`max-w-2xl`).
-- **Label** (500, 0,75–0,875 rem, grafito): etiquetas de formularios, metadatos y encabezados de tabla.
+## Administración
 
-### Named Rules
-**The Shout Once Rule.** Una pantalla lleva un solo titular `.display`. Los demás encabezados usan `display-tight` o peso de título.
-**The Tabular Money Rule.** Precios, cantidades y totales siempre en `tabular-nums` y formateados como `$ 89.000` (COP, sin decimales).
+El panel diario conserva la jerarquía, los tokens y los controles existentes. Sus tablas, formularios, permisos, inventario, pedidos, historial y datos personales priorizan lectura y precisión. Las escenas editoriales viven en la tienda pública.
 
-## Layout
-
-- Contenedor de tienda: ancho máximo ~1440 px, con márgenes de 16 px en móvil, 24 px en tablet y 40 px en escritorio (`Container`).
-- Cuadrícula de productos: 2 columnas en móvil, 3 en `md` y 4 en `lg`, con separación de 12–24 px. Las tarjetas no llevan caja: la foto (3:4) más el texto debajo.
-- Ritmo vertical de secciones: 64 px en móvil y 96 px en escritorio.
-- Puntos de quiebre de Tailwind: sm 640, md 768, lg 1024, xl 1280. Se diseña móvil primero y se verifica a 390 px.
-- Panel: barra lateral fija de 240 px en `lg`, drawer en móvil, contenido con 16–32 px de margen.
-- Legales: una columna de lectura `max-w-3xl`, con ruta de navegación arriba y enlaces a las demás políticas al final.
-
-## Elevation & Depth
-
-Plano por regla. La profundidad se expresa con bordes de 1 px (`line`) y con el contraste papel ↔ superficie blanca.
-
-**Shadow Vocabulary:**
-- `shadow-2xl` (Tailwind: `0 25px 50px -12px rgb(0 0 0 / .25)`): solo superficies que flotan sobre la página (modales, drawer del carrito, banner de cookies).
-- `shadow-lg`: avisos (toasts) y botón flotante de WhatsApp.
-
-**The Flat Floor Rule.** Ninguna tarjeta, botón ni producto lleva sombra en reposo. Solo lo que está por encima del contenido (overlays) proyecta sombra.
-
-## Shapes
-
-- Botones e inputs: esquinas de 6 px (`rounded-md`). Firmes y sin forma de píldora.
-- Tarjetas y paneles del admin: 12 px (`rounded-xl`).
-- Muestras de color e insignias de estado: círculo o píldora completos.
-- Fotos de producto: sin redondeo en la tienda (corte de cartel) y 4 px en miniaturas del panel.
-- Bordes siempre de 1 px. El foco es un contorno azul real de 2 px con 2 px de separación.
-
-## Components
-
-**Botones:** firmes y directos, siempre con verbo ("Agregar al carrito", "Guardar cambios").
-- Primario: tinta y texto blanco; en hover pasa a azul real. Altura 44 px (md), 36 px (sm) o 52 px (lg).
-- Real: azul y hover azul profundo. Outline: borde de tinta que se rellena en hover. Ghost: hover con tinta al 5 %. Danger: rojo.
-- Estados: `active:scale(.98)`; deshabilitado con opacidad 45 %; cargando con spinner y `aria-busy`.
-
-**Inputs y campos** (`FieldShell`): etiqueta arriba en 0,875 rem y 500, input blanco con borde `line` de 44 px y 6 px de radio. El error va en rojo debajo y se enlaza por `aria-describedby`. La ayuda va en grafito.
-
-**Tarjeta de producto:** foto 3:4 sobre fondo papel, insignias arriba a la izquierda: "−X %" (azul real), "Nuevo" (blanco con tinta) y "Agotado" (tinta), nombre, precio tabular y precio tachado si hay descuento. Las muestras de color disponibles van debajo. Si está agotado, la foto se atenúa (opacidad 60 % y escala de grises parcial).
-
-**Selector de talla y color:** botones cuadrados con borde. El seleccionado va en tinta con texto blanco. Los agotados quedan tachados, deshabilitados y con `aria-disabled`. No se pueden elegir.
-
-**Drawer del carrito y modales:** superficie blanca, sombra flotante, foco atrapado y cierre con Esc.
-
-**Aviso PENDIENTE** (firma del proyecto): marca `[PENDIENTE: …]` en `warning-soft` con texto `warning`, para datos legales o comerciales que el propietario aún no ha llenado.
-
-**Panel (`AdminUI`):** `PageHeader` (título `display-tight` con acciones a la derecha), `Card` blanca de 12 px con borde `line`, tablas densas con encabezado grafito en 0,75 rem, e insignias de estado del pedido con color semántico y texto.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** usar `.display` para un solo titular por pantalla y `display-tight` para títulos de página.
-- **Do** reservar el azul real (#2b3fe0) para acción, foco, ofertas y datos del panel.
-- **Do** mostrar `[PENDIENTE: …]` cuando falte un dato legal o comercial.
-- **Do** formatear el dinero como `$ 89.000` con `tabular-nums`.
-- **Do** verificar cada página a 390 px y en escritorio.
-
-### Don't:
-- **Don't** agregar sombras a tarjetas o productos en reposo.
-- **Don't** usar degradados, fondos de color saturado ni ilustraciones de relleno.
-- **Don't** introducir una segunda familia tipográfica ni un monoespaciado para etiquetas.
-- **Don't** inventar reseñas, cifras, testimonios ni datos de contacto.
-- **Don't** animar entradas de cada sección. El único momento coreografiado es el wordmark del hero.
+Consulta [MOTION.md](MOTION.md) para la coreografía y [RESEARCH.md](RESEARCH.md) para referentes y producción fotográfica.
